@@ -1,8 +1,8 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { Image, Video, ThumbsUp, MessageSquare, Share2, Send, Plus, Trash2, X, Eye, CheckCircle, Clapperboard } from 'lucide-react';
-import { useAuth } from '../App';
-import { supabase } from '../lib/supabase';
+import { useAuth } from './App';
+import { supabase } from './supabase';
 import { Link } from 'react-router-dom';
 
 const Feed: React.FC = () => {
@@ -108,7 +108,7 @@ const Feed: React.FC = () => {
     <div className="max-w-[600px] mx-auto w-full flex flex-col gap-4 pb-10">
       {/* Stories Section */}
       <div className="flex gap-2 overflow-x-auto pb-4 scrollbar-hide py-2 px-1">
-        <div className="relative flex-shrink-0 w-24 h-40 rounded-xl overflow-hidden cursor-pointer border bg-white shadow-sm flex items-center justify-center group" onClick={() => storyInputRef.current?.click()}>
+        <div className="relative flex-shrink-0 w-24 h-40 rounded-xl overflow-hidden cursor-pointer border bg-white shadow-sm flex items-center justify-center group" onClick={() => storyInputRef.current?.click()} aria-label="Add Story" title="Add Story">
           <div className="bg-[#1877F2] p-1 rounded-full border-2 border-white shadow-lg group-hover:scale-110 transition-transform"><Plus size={20} className="text-white" /></div>
           <input type="file" ref={storyInputRef} hidden onChange={(e) => handleFileSelect(e, true)} accept="image/*,video/*" />
         </div>
@@ -131,9 +131,9 @@ const Feed: React.FC = () => {
       <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
         <div className="p-4">
           <div className="flex gap-2 mb-4 items-center">
-            <textarea value={newPostContent} onChange={(e) => setNewPostContent(e.target.value)} placeholder="What's on your mind?" className="flex-1 bg-[#f0f2f5] rounded-xl px-5 py-3 outline-none resize-none text-[15px] text-gray-800 placeholder-gray-400 font-medium" rows={1} />
+            <textarea value={newPostContent} onChange={(e) => setNewPostContent(e.target.value)} placeholder="What's on your mind?" aria-label="What's on your mind?" className="flex-1 bg-[#f0f2f5] rounded-xl px-5 py-3 outline-none resize-none text-[15px] text-gray-800 placeholder-gray-400 font-medium" rows={1} />
           </div>
-          {selectedFile && <div className="relative mb-4 bg-black rounded-lg overflow-hidden max-h-48 flex justify-center border">{fileType === 'image' ? <img src={selectedFile} className="h-full object-contain" /> : <video src={selectedFile} className="h-full" />}<button onClick={() => setSelectedFile(null)} className="absolute top-2 right-2 bg-black/50 text-white p-1 rounded-full"><X size={14} /></button></div>}
+          {selectedFile && <div className="relative mb-4 bg-black rounded-lg overflow-hidden max-h-48 flex justify-center border">{fileType === 'image' ? <img src={selectedFile} className="h-full object-contain" /> : <video src={selectedFile} className="h-full" />}<button onClick={() => setSelectedFile(null)} aria-label="Remove file" title="Remove file" className="absolute top-2 right-2 bg-black/50 text-white p-1 rounded-full"><X size={14} /></button></div>}
         </div>
         <div className="flex justify-between items-center border-t px-4 py-2 bg-white">
           <div className="flex gap-1">
@@ -206,7 +206,7 @@ const PostCard: React.FC<{ post: any, onUpdate: () => void, onDelete: () => void
           <img src={post.profiles.avatar_url} className="w-10 h-10 rounded-full border shadow-sm object-cover" />
           <div><p className="font-bold text-[15px] text-gray-900 leading-tight">{post.profiles.display_name}</p><p className="text-[12px] text-gray-500 font-medium">{new Date(post.created_at).toLocaleString()}</p></div>
         </div>
-        {post.user_id === currentUser?.id && <button onClick={onDelete} className="p-2 text-red-400 hover:bg-red-50 rounded-full transition-colors"><Trash2 size={18} /></button>}
+        {post.user_id === currentUser?.id && <button onClick={onDelete} aria-label="Delete post" title="Delete post" className="p-2 text-red-400 hover:bg-red-50 rounded-full transition-colors"><Trash2 size={18} /></button>}
       </div>
       <p className="px-4 pb-3 text-[15px] text-gray-800 leading-relaxed font-medium">{post.content}</p>
       {post.media_url && (

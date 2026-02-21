@@ -1,0 +1,3 @@
+## 2025-05-14 - [Accessibility Baseline & Structural Alignment]
+**Learning:** The application's interactive elements (Home, Reels, Friends, Messages, Notifications, etc.) consistently lacked aria-labels and titles, which is a major accessibility gap. Additionally, the codebase had mismatched imports that didn't align with the flat file structure documented in memory.
+**Action:** Systematically added aria-label and title attributes to core navigation and interaction components. Corrected imports to use root-relative paths as per the project's structural requirements, enabling the application to build and run correctly.
