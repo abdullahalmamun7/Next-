@@ -1,7 +1,7 @@
 
 import React, { useState, useEffect, createContext, useContext } from 'react';
 import { HashRouter, Routes, Route, Navigate } from 'react-router-dom';
-import Navbar from './components/Navbar';
+import Navbar from './Navbar';
 import Sidebar from './components/Sidebar';
 import Feed from './pages/Feed';
 import Login from './pages/Login';
