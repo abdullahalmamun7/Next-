@@ -2,7 +2,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Users, Bookmark, Flag, Calendar, Settings, ChevronDown, UserCircle } from 'lucide-react';
-import { useAuth } from '../App';
+import { useAuth } from './App';
 
 const SidebarItem: React.FC<{ icon: React.ReactNode, label: string, to: string }> = ({ icon, label, to }) => (
   <Link to={to} className="flex items-center gap-3 p-3 hover:bg-gray-200 rounded-lg transition-colors">
@@ -28,7 +28,7 @@ const Sidebar: React.FC = () => {
       <SidebarItem icon={<Calendar size={24} />} label="Events" to="/" />
       <SidebarItem icon={<Settings size={24} />} label="Settings" to="/settings" />
       
-      <button className="flex items-center gap-3 p-3 hover:bg-gray-200 rounded-lg transition-colors">
+      <button aria-label="See more" title="See more" className="flex items-center gap-3 p-3 hover:bg-gray-200 rounded-lg transition-colors">
         <div className="bg-gray-200 p-1.5 rounded-full"><ChevronDown size={18} /></div>
         <span className="font-medium text-sm">See more</span>
       </button>
