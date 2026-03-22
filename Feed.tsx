@@ -1,8 +1,8 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { Image, Video, ThumbsUp, MessageSquare, Share2, Send, Plus, Trash2, X, Eye, CheckCircle, Clapperboard } from 'lucide-react';
-import { useAuth } from '../App';
-import { supabase } from '../lib/supabase';
+import { useAuth } from './App';
+import { supabase } from './supabase';
 import { Link } from 'react-router-dom';
 
 const Feed: React.FC = () => {
@@ -108,7 +108,20 @@ const Feed: React.FC = () => {
     <div className="max-w-[600px] mx-auto w-full flex flex-col gap-4 pb-10">
       {/* Stories Section */}
       <div className="flex gap-2 overflow-x-auto pb-4 scrollbar-hide py-2 px-1">
-        <div className="relative flex-shrink-0 w-24 h-40 rounded-xl overflow-hidden cursor-pointer border bg-white shadow-sm flex items-center justify-center group" onClick={() => storyInputRef.current?.click()}>
+        <div
+          role="button"
+          tabIndex={0}
+          aria-label="Create a story"
+          title="Create a story"
+          className="relative flex-shrink-0 w-24 h-40 rounded-xl overflow-hidden cursor-pointer border bg-white shadow-sm flex items-center justify-center group focus-within:ring-2 focus-within:ring-[#1877F2] outline-none"
+          onClick={() => storyInputRef.current?.click()}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              storyInputRef.current?.click();
+            }
+          }}
+        >
           <div className="bg-[#1877F2] p-1 rounded-full border-2 border-white shadow-lg group-hover:scale-110 transition-transform"><Plus size={20} className="text-white" /></div>
           <input type="file" ref={storyInputRef} hidden onChange={(e) => handleFileSelect(e, true)} accept="image/*,video/*" />
         </div>
@@ -206,7 +219,16 @@ const PostCard: React.FC<{ post: any, onUpdate: () => void, onDelete: () => void
           <img src={post.profiles.avatar_url} className="w-10 h-10 rounded-full border shadow-sm object-cover" />
           <div><p className="font-bold text-[15px] text-gray-900 leading-tight">{post.profiles.display_name}</p><p className="text-[12px] text-gray-500 font-medium">{new Date(post.created_at).toLocaleString()}</p></div>
         </div>
-        {post.user_id === currentUser?.id && <button onClick={onDelete} className="p-2 text-red-400 hover:bg-red-50 rounded-full transition-colors"><Trash2 size={18} /></button>}
+        {post.user_id === currentUser?.id && (
+          <button
+            onClick={onDelete}
+            aria-label="Delete post"
+            title="Delete post"
+            className="p-2 text-red-400 hover:bg-red-50 rounded-full transition-colors"
+          >
+            <Trash2 size={18} />
+          </button>
+        )}
       </div>
       <p className="px-4 pb-3 text-[15px] text-gray-800 leading-relaxed font-medium">{post.content}</p>
       {post.media_url && (
