@@ -2,7 +2,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Users, Bookmark, Flag, Calendar, Settings, ChevronDown, UserCircle } from 'lucide-react';
-import { useAuth } from '../App';
+import { useAuth } from './App';
 
 const SidebarItem: React.FC<{ icon: React.ReactNode, label: string, to: string }> = ({ icon, label, to }) => (
   <Link to={to} className="flex items-center gap-3 p-3 hover:bg-gray-200 rounded-lg transition-colors">

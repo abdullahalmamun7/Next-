@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { Search, Home, Users, MessageCircle, Bell, User, LogOut, Menu, Clapperboard } from 'lucide-react';
-import { useAuth } from '../App';
+import { useAuth } from './App';
 
 const Navbar: React.FC = () => {
   const { currentUser, logout } = useAuth();
@@ -15,9 +15,9 @@ const Navbar: React.FC = () => {
   return (
     <nav className="fixed top-0 left-0 right-0 h-14 bg-white border-b z-50 px-4 flex items-center justify-between shadow-sm">
       <div className="flex items-center gap-2 flex-1">
-        <Link to="/" className="text-[#1877F2] font-extrabold text-3xl tracking-tighter">next</Link>
+        <Link to="/" aria-label="Next Media Home" title="Next Media Home" className="text-[#1877F2] font-extrabold text-3xl tracking-tighter">next</Link>
         <div className="hidden md:flex items-center bg-[#f0f2f5] rounded-full px-3 py-1.5 w-64">
-          <Search size={18} className="text-gray-500" />
+          <Search size={18} className="text-gray-500" aria-hidden="true" />
           <input 
             type="text" 
             placeholder="Search Next Media" 
@@ -27,31 +27,33 @@ const Navbar: React.FC = () => {
       </div>
 
       <div className="flex items-center justify-center gap-1 md:gap-4 flex-1 h-full">
-        <Link to="/" className={`p-2 md:px-6 hover:bg-gray-100 rounded-lg group transition-colors ${isActive('/') ? 'border-b-4 border-[#1877F2] rounded-none' : ''}`}>
-          <Home className={isActive('/') ? "text-[#1877F2]" : "text-gray-500"} strokeWidth={2.5} />
+        <Link to="/" aria-label="Home" title="Home" className={`p-2 md:px-6 hover:bg-gray-100 rounded-lg group transition-colors ${isActive('/') ? 'border-b-4 border-[#1877F2] rounded-none' : ''}`}>
+          <Home className={isActive('/') ? "text-[#1877F2]" : "text-gray-500"} strokeWidth={2.5} aria-hidden="true" />
         </Link>
-        <Link to="/reels" className={`p-2 md:px-6 hover:bg-gray-100 rounded-lg group transition-colors ${isActive('/reels') ? 'border-b-4 border-[#1877F2] rounded-none' : ''}`}>
-          <Clapperboard className={isActive('/reels') ? "text-[#1877F2]" : "text-gray-500"} />
+        <Link to="/reels" aria-label="Reels" title="Reels" className={`p-2 md:px-6 hover:bg-gray-100 rounded-lg group transition-colors ${isActive('/reels') ? 'border-b-4 border-[#1877F2] rounded-none' : ''}`}>
+          <Clapperboard className={isActive('/reels') ? "text-[#1877F2]" : "text-gray-500"} aria-hidden="true" />
         </Link>
-        <Link to="/friends" className={`p-2 md:px-6 hover:bg-gray-100 rounded-lg group transition-colors ${isActive('/friends') ? 'border-b-4 border-[#1877F2] rounded-none' : ''}`}>
-          <Users className={isActive('/friends') ? "text-[#1877F2]" : "text-gray-500"} />
+        <Link to="/friends" aria-label="Friends" title="Friends" className={`p-2 md:px-6 hover:bg-gray-100 rounded-lg group transition-colors ${isActive('/friends') ? 'border-b-4 border-[#1877F2] rounded-none' : ''}`}>
+          <Users className={isActive('/friends') ? "text-[#1877F2]" : "text-gray-500"} aria-hidden="true" />
         </Link>
-        <Link to="/messages" className={`p-2 md:px-6 hover:bg-gray-100 rounded-lg group relative transition-colors ${isActive('/messages') ? 'border-b-4 border-[#1877F2] rounded-none' : ''}`}>
-          <MessageCircle className={isActive('/messages') ? "text-[#1877F2]" : "text-gray-500"} />
+        <Link to="/messages" aria-label="Messages" title="Messages" className={`p-2 md:px-6 hover:bg-gray-100 rounded-lg group relative transition-colors ${isActive('/messages') ? 'border-b-4 border-[#1877F2] rounded-none' : ''}`}>
+          <MessageCircle className={isActive('/messages') ? "text-[#1877F2]" : "text-gray-500"} aria-hidden="true" />
           <span className="absolute top-1 right-3 bg-red-500 text-white text-[10px] rounded-full w-4 h-4 flex items-center justify-center font-bold">2</span>
         </Link>
       </div>
 
       <div className="flex items-center justify-end gap-3 flex-1">
         <div className="flex items-center border-[3px] border-[#a0c4ff] rounded-md overflow-hidden bg-white">
-          <button className="p-2 hover:bg-gray-100 text-gray-400 border-r border-[#a0c4ff]">
-            <Bell size={22} fill="currentColor" className="opacity-20" />
+          <button aria-label="Notifications" title="Notifications" className="p-2 hover:bg-gray-100 text-gray-400 border-r border-[#a0c4ff]">
+            <Bell size={22} fill="currentColor" className="opacity-20" aria-hidden="true" />
           </button>
           <button 
             onClick={() => setShowDropdown(!showDropdown)}
+            aria-label="Menu"
+            title="Menu"
             className="p-2 hover:bg-gray-100 text-gray-400"
           >
-            <Menu size={22} />
+            <Menu size={22} aria-hidden="true" />
           </button>
         </div>
 

@@ -1,8 +1,8 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { Image, Video, ThumbsUp, MessageSquare, Share2, Send, Plus, Trash2, X, Eye, CheckCircle, Clapperboard } from 'lucide-react';
-import { useAuth } from '../App';
-import { supabase } from '../lib/supabase';
+import { useAuth } from './App';
+import { supabase } from './supabase';
 import { Link } from 'react-router-dom';
 
 const Feed: React.FC = () => {
@@ -131,14 +131,14 @@ const Feed: React.FC = () => {
       <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
         <div className="p-4">
           <div className="flex gap-2 mb-4 items-center">
-            <textarea value={newPostContent} onChange={(e) => setNewPostContent(e.target.value)} placeholder="What's on your mind?" className="flex-1 bg-[#f0f2f5] rounded-xl px-5 py-3 outline-none resize-none text-[15px] text-gray-800 placeholder-gray-400 font-medium" rows={1} />
+            <textarea aria-label="What's on your mind?" value={newPostContent} onChange={(e) => setNewPostContent(e.target.value)} placeholder="What's on your mind?" className="flex-1 bg-[#f0f2f5] rounded-xl px-5 py-3 outline-none resize-none text-[15px] text-gray-800 placeholder-gray-400 font-medium" rows={1} />
           </div>
           {selectedFile && <div className="relative mb-4 bg-black rounded-lg overflow-hidden max-h-48 flex justify-center border">{fileType === 'image' ? <img src={selectedFile} className="h-full object-contain" /> : <video src={selectedFile} className="h-full" />}<button onClick={() => setSelectedFile(null)} className="absolute top-2 right-2 bg-black/50 text-white p-1 rounded-full"><X size={14} /></button></div>}
         </div>
         <div className="flex justify-between items-center border-t px-4 py-2 bg-white">
           <div className="flex gap-1">
             <input type="file" ref={fileInputRef} hidden onChange={(e) => handleFileSelect(e)} accept="image/*,video/*" />
-            <button onClick={() => fileInputRef.current?.click()} className="flex items-center gap-2 px-2 py-1.5 hover:bg-gray-100 rounded-lg text-green-500 transition-colors"><Image size={24} /><span className="font-bold text-gray-700 text-sm">Photo/Video</span></button>
+            <button onClick={() => fileInputRef.current?.click()} className="flex items-center gap-2 px-2 py-1.5 hover:bg-gray-100 rounded-lg text-green-500 transition-colors"><Image size={24} aria-hidden="true" /><span className="font-bold text-gray-700 text-sm">Photo/Video</span></button>
           </div>
           <button onClick={handleCreatePost} disabled={(!newPostContent.trim() && !selectedFile) || isUploading} className="bg-[#1877F2] text-white px-8 py-1.5 rounded-lg font-bold disabled:opacity-50 transition-all shadow-sm">Post</button>
         </div>
@@ -206,7 +206,7 @@ const PostCard: React.FC<{ post: any, onUpdate: () => void, onDelete: () => void
           <img src={post.profiles.avatar_url} className="w-10 h-10 rounded-full border shadow-sm object-cover" />
           <div><p className="font-bold text-[15px] text-gray-900 leading-tight">{post.profiles.display_name}</p><p className="text-[12px] text-gray-500 font-medium">{new Date(post.created_at).toLocaleString()}</p></div>
         </div>
-        {post.user_id === currentUser?.id && <button onClick={onDelete} className="p-2 text-red-400 hover:bg-red-50 rounded-full transition-colors"><Trash2 size={18} /></button>}
+        {post.user_id === currentUser?.id && <button aria-label="Delete post" title="Delete post" onClick={onDelete} className="p-2 text-red-400 hover:bg-red-50 rounded-full transition-colors"><Trash2 size={18} aria-hidden="true" /></button>}
       </div>
       <p className="px-4 pb-3 text-[15px] text-gray-800 leading-relaxed font-medium">{post.content}</p>
       {post.media_url && (
@@ -216,12 +216,12 @@ const PostCard: React.FC<{ post: any, onUpdate: () => void, onDelete: () => void
       )}
       <div className="px-4 py-1">
         <div className="flex justify-between text-[13px] text-gray-500 py-2 font-bold">
-          <div className="flex items-center gap-1.5"><ThumbsUp size={12} className="text-white bg-[#1877F2] p-0.5 rounded-full" /> {post.likes?.length || 0} Likes</div>
+          <div className="flex items-center gap-1.5"><ThumbsUp size={12} className="text-white bg-[#1877F2] p-0.5 rounded-full" aria-hidden="true" /> {post.likes?.length || 0} Likes</div>
           <button onClick={() => setShowComments(!showComments)} className="hover:underline">{post.comments?.length || 0} comments</button>
         </div>
         <div className="flex border-t border-gray-100 py-1 gap-1">
-          <button onClick={handleLike} className={`flex-1 flex items-center justify-center gap-2 py-2 font-bold transition-colors rounded-lg hover:bg-gray-50 ${isLiked ? 'text-[#1877F2]' : 'text-gray-600'}`}><ThumbsUp size={20} /> Like</button>
-          <button onClick={() => setShowComments(!showComments)} className="flex-1 flex items-center justify-center gap-2 py-2 font-bold text-gray-600 transition-colors rounded-lg hover:bg-gray-50"><MessageSquare size={20} /> Comment</button>
+          <button onClick={handleLike} className={`flex-1 flex items-center justify-center gap-2 py-2 font-bold transition-colors rounded-lg hover:bg-gray-50 ${isLiked ? 'text-[#1877F2]' : 'text-gray-600'}`}><ThumbsUp size={20} aria-hidden="true" /> Like</button>
+          <button onClick={() => setShowComments(!showComments)} className="flex-1 flex items-center justify-center gap-2 py-2 font-bold text-gray-600 transition-colors rounded-lg hover:bg-gray-50"><MessageSquare size={20} aria-hidden="true" /> Comment</button>
         </div>
       </div>
     </div>
