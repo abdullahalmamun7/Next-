@@ -1,8 +1,8 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { Image, Video, ThumbsUp, MessageSquare, Share2, Send, Plus, Trash2, X, Eye, CheckCircle, Clapperboard } from 'lucide-react';
-import { useAuth } from '../App';
-import { supabase } from '../lib/supabase';
+import { useAuth } from './App';
+import { supabase } from './supabase';
 import { Link } from 'react-router-dom';
 
 const Feed: React.FC = () => {
