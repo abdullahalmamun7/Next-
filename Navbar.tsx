@@ -16,11 +16,12 @@ const Navbar: React.FC = () => {
     <nav className="fixed top-0 left-0 right-0 h-14 bg-white border-b z-50 px-4 flex items-center justify-between shadow-sm">
       <div className="flex items-center gap-2 flex-1">
         <Link to="/" className="text-[#1877F2] font-extrabold text-3xl tracking-tighter">next</Link>
-        <div className="hidden md:flex items-center bg-[#f0f2f5] rounded-full px-3 py-1.5 w-64">
+        <div className="hidden md:flex items-center bg-[#f0f2f5] rounded-full px-3 py-1.5 w-64 focus-within:ring-2 focus-within:ring-[#1877F2]">
           <Search size={18} className="text-gray-500" />
           <input 
             type="text" 
             placeholder="Search Next Media" 
+            aria-label="Search Next Media"
             className="bg-transparent border-none outline-none ml-2 text-sm w-full text-gray-800"
           />
         </div>
@@ -44,12 +45,18 @@ const Navbar: React.FC = () => {
 
       <div className="flex items-center justify-end gap-3 flex-1">
         <div className="flex items-center border-[3px] border-[#a0c4ff] rounded-md overflow-hidden bg-white">
-          <button className="p-2 hover:bg-gray-100 text-gray-400 border-r border-[#a0c4ff]">
+          <button
+            aria-label="Notifications"
+            title="Notifications"
+            className="p-2 hover:bg-gray-100 text-gray-400 border-r border-[#a0c4ff] focus-visible:ring-2 focus-visible:ring-[#1877F2] focus-visible:ring-inset outline-none"
+          >
             <Bell size={22} fill="currentColor" className="opacity-20" />
           </button>
           <button 
             onClick={() => setShowDropdown(!showDropdown)}
-            className="p-2 hover:bg-gray-100 text-gray-400"
+            aria-label="Account Menu"
+            title="Account Menu"
+            className="p-2 hover:bg-gray-100 text-gray-400 focus-visible:ring-2 focus-visible:ring-[#1877F2] focus-visible:ring-inset outline-none"
           >
             <Menu size={22} />
           </button>
