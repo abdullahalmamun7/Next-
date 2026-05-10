@@ -1,9 +1,9 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { Plus, X, Link as LinkIcon, ThumbsUp, MessageSquare, Share2, Music, UserPlus, Send, Video, Trash2 } from 'lucide-react';
-import { useAuth } from '../App';
-import { supabase } from '../lib/supabase';
-import { Reel } from '../types';
+import { useAuth } from './App';
+import { supabase } from './supabase';
+import { Reel } from './types';
 
 const Reels: React.FC = () => {
   const { currentUser } = useAuth();
