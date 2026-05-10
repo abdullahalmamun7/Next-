@@ -1,0 +1,3 @@
+## 2024-05-22 - Navbar Accessibility and Import Fixes
+**Learning:** Icon-only buttons and navigation links without descriptive labels significantly hinder accessibility. Notification badges should be hidden from screen readers if their information is included in the parent element's accessible name. Additionally, a flat repository structure requires imports to be correctly pointed to the root to avoid build failures.
+**Action:** Always provide aria-label and title to icon-only interactive elements. Use aria-hidden="true" on decorative or redundant badges. Verify and correct import paths when working in a repository with a flat file structure.

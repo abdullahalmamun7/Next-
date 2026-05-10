@@ -1,8 +1,8 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { Search, Trash2, Send, Smile, Paperclip, MessageSquare, ArrowLeft } from 'lucide-react';
-import { useAuth } from '../App';
-import { supabase } from '../lib/supabase';
+import { useAuth } from './App';
+import { supabase } from './supabase';
 
 const Messages: React.FC = () => {
   const { currentUser } = useAuth();
