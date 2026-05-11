@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { Search, Home, Users, MessageCircle, Bell, User, LogOut, Menu, Clapperboard } from 'lucide-react';
-import { useAuth } from '../App';
+import { useAuth } from './App';
 
 const Navbar: React.FC = () => {
   const { currentUser, logout } = useAuth();
@@ -21,6 +21,7 @@ const Navbar: React.FC = () => {
           <input 
             type="text" 
             placeholder="Search Next Media" 
+            aria-label="Search Next Media"
             className="bg-transparent border-none outline-none ml-2 text-sm w-full text-gray-800"
           />
         </div>
@@ -44,12 +45,18 @@ const Navbar: React.FC = () => {
 
       <div className="flex items-center justify-end gap-3 flex-1">
         <div className="flex items-center border-[3px] border-[#a0c4ff] rounded-md overflow-hidden bg-white">
-          <button className="p-2 hover:bg-gray-100 text-gray-400 border-r border-[#a0c4ff]">
+          <button
+            className="p-2 hover:bg-gray-100 text-gray-400 border-r border-[#a0c4ff]"
+            aria-label="Notifications"
+            title="Notifications"
+          >
             <Bell size={22} fill="currentColor" className="opacity-20" />
           </button>
           <button 
             onClick={() => setShowDropdown(!showDropdown)}
             className="p-2 hover:bg-gray-100 text-gray-400"
+            aria-label="Account menu"
+            title="Account menu"
           >
             <Menu size={22} />
           </button>

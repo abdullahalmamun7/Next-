@@ -1,8 +1,8 @@
 
 import React, { useState, useEffect, useRef } from 'react';
-import { Image, Video, ThumbsUp, MessageSquare, Share2, Send, Plus, Trash2, X, Eye, CheckCircle, Clapperboard } from 'lucide-react';
-import { useAuth } from '../App';
-import { supabase } from '../lib/supabase';
+import { Image, Video, ThumbsUp, MessageSquare, Share2, Send, Plus, Trash2, X, Eye, CheckCircle, Clapperboard, LoaderCircle } from 'lucide-react';
+import { useAuth } from './App';
+import { supabase } from './supabase';
 import { Link } from 'react-router-dom';
 
 const Feed: React.FC = () => {
@@ -140,7 +140,18 @@ const Feed: React.FC = () => {
             <input type="file" ref={fileInputRef} hidden onChange={(e) => handleFileSelect(e)} accept="image/*,video/*" />
             <button onClick={() => fileInputRef.current?.click()} className="flex items-center gap-2 px-2 py-1.5 hover:bg-gray-100 rounded-lg text-green-500 transition-colors"><Image size={24} /><span className="font-bold text-gray-700 text-sm">Photo/Video</span></button>
           </div>
-          <button onClick={handleCreatePost} disabled={(!newPostContent.trim() && !selectedFile) || isUploading} className="bg-[#1877F2] text-white px-8 py-1.5 rounded-lg font-bold disabled:opacity-50 transition-all shadow-sm">Post</button>
+          <button
+            onClick={handleCreatePost}
+            disabled={(!newPostContent.trim() && !selectedFile) || isUploading}
+            className="bg-[#1877F2] text-white px-8 py-1.5 rounded-lg font-bold disabled:opacity-50 transition-all shadow-sm flex items-center gap-2"
+          >
+            {isUploading ? (
+              <>
+                <LoaderCircle className="w-4 h-4 animate-spin" />
+                Posting...
+              </>
+            ) : 'Post'}
+          </button>
         </div>
       </div>
 
