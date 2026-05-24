@@ -1,8 +1,8 @@
 
 import React, { useState, useEffect } from 'react';
 import { UserMinus, MessageSquare, Check, X, UserPlus, Search, Users } from 'lucide-react';
-import { useAuth } from '../App';
-import { supabase } from '../lib/supabase';
+import { useAuth } from './App';
+import { supabase } from './supabase';
 import { useNavigate } from 'react-router-dom';
 
 const Friends: React.FC = () => {
