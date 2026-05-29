@@ -1,8 +1,8 @@
 
 import React, { useState, useEffect } from 'react';
 import { UserMinus, MessageSquare, Check, X, UserPlus, Search, Users } from 'lucide-react';
-import { useAuth } from '../App';
-import { supabase } from '../lib/supabase';
+import { useAuth } from './App';
+import { supabase } from './supabase';
 import { useNavigate } from 'react-router-dom';
 
 const Friends: React.FC = () => {
@@ -70,8 +70,22 @@ const Friends: React.FC = () => {
                 <img src={r.profiles.avatar_url} className="w-24 h-24 rounded-full object-cover shadow-lg border-2 border-white mb-4" />
                 <p className="font-bold text-gray-900 text-lg mb-4">{r.profiles.display_name}</p>
                 <div className="flex gap-2 w-full">
-                  <button onClick={() => handleStatus(r.id, 'accepted')} className="flex-1 bg-[#1877F2] text-white py-2.5 rounded-xl font-bold flex items-center justify-center gap-2 shadow-sm hover:bg-[#166fe5] transition-all"><Check size={18}/> Accept</button>
-                  <button onClick={() => handleStatus(r.id, 'delete')} className="bg-gray-100 text-gray-700 px-4 rounded-xl font-bold hover:bg-gray-200 transition-all"><X size={18}/></button>
+                  <button
+                    onClick={() => handleStatus(r.id, 'accepted')}
+                    className="flex-1 bg-[#1877F2] text-white py-2.5 rounded-xl font-bold flex items-center justify-center gap-2 shadow-sm hover:bg-[#166fe5] transition-all"
+
+
+                  >
+                    <Check size={18}/> Accept
+                  </button>
+                  <button
+                    onClick={() => handleStatus(r.id, 'delete')}
+                    className="bg-gray-100 text-gray-700 px-4 rounded-xl font-bold hover:bg-gray-200 transition-all"
+
+
+                  >
+                    <X size={18}/>
+                  </button>
                 </div>
               </div>
             ))}
@@ -120,8 +134,22 @@ const Friends: React.FC = () => {
                   </div>
                 </div>
                 <div className="flex gap-2">
-                   <button onClick={() => navigate('/messages')} className="bg-[#f0f2f5] p-3 rounded-full hover:bg-[#1877F2] hover:text-white transition-all text-[#1877F2]" title="Message"><MessageSquare size={22}/></button>
-                   <button onClick={() => handleStatus(f.id, 'delete')} className="bg-[#f0f2f5] p-3 rounded-full hover:bg-red-50 hover:text-red-600 transition-all text-gray-400" title="Unfriend"><UserMinus size={22}/></button>
+                   <button
+                    onClick={() => navigate('/messages')}
+                    className="bg-[#f0f2f5] p-3 rounded-full hover:bg-[#1877F2] hover:text-white transition-all text-[#1877F2]"
+
+                    title="Message"
+                  >
+                    <MessageSquare size={22}/>
+                  </button>
+                   <button
+                    onClick={() => handleStatus(f.id, 'delete')}
+                    className="bg-[#f0f2f5] p-3 rounded-full hover:bg-red-50 hover:text-red-600 transition-all text-gray-400"
+
+                    title="Unfriend"
+                  >
+                    <UserMinus size={22}/>
+                  </button>
                 </div>
               </div>
             ))}

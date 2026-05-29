@@ -1,17 +1,17 @@
 
 import React, { useState, useEffect, createContext, useContext } from 'react';
 import { HashRouter, Routes, Route, Navigate } from 'react-router-dom';
-import Navbar from './components/Navbar';
-import Sidebar from './components/Sidebar';
-import Feed from './pages/Feed';
-import Login from './pages/Login';
-import Register from './pages/Register';
-import Messages from './pages/Messages';
-import Friends from './pages/Friends';
-import Profile from './pages/Profile';
-import Settings from './pages/Settings';
-import Reels from './pages/Reels';
-import { UserProfile } from './types';
+import Navbar from './Navbar';
+import Sidebar from './Sidebar';
+import Feed from './Feed';
+import Login from './Login';
+import Register from './Register';
+import Messages from './Messages';
+import Friends from './Friends';
+import Profile from './Profile';
+import Settings from './Settings';
+import Reels from './Reels';
+import { UserProfile } from './types.ts';
 
 interface AuthContextType {
   currentUser: UserProfile | null;
