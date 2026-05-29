@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { Search, Home, Users, MessageCircle, Bell, User, LogOut, Menu, Clapperboard } from 'lucide-react';
-import { useAuth } from '../App';
+import { useAuth } from './App';
 
 const Navbar: React.FC = () => {
   const { currentUser, logout } = useAuth();
@@ -27,29 +27,57 @@ const Navbar: React.FC = () => {
       </div>
 
       <div className="flex items-center justify-center gap-1 md:gap-4 flex-1 h-full">
-        <Link to="/" className={`p-2 md:px-6 hover:bg-gray-100 rounded-lg group transition-colors ${isActive('/') ? 'border-b-4 border-[#1877F2] rounded-none' : ''}`}>
+        <Link
+          to="/"
+          aria-label="Home"
+          title="Home"
+          className={`p-2 md:px-6 hover:bg-gray-100 rounded-lg group transition-colors ${isActive('/') ? 'border-b-4 border-[#1877F2] rounded-none' : ''}`}
+        >
           <Home className={isActive('/') ? "text-[#1877F2]" : "text-gray-500"} strokeWidth={2.5} />
         </Link>
-        <Link to="/reels" className={`p-2 md:px-6 hover:bg-gray-100 rounded-lg group transition-colors ${isActive('/reels') ? 'border-b-4 border-[#1877F2] rounded-none' : ''}`}>
+        <Link
+          to="/reels"
+          aria-label="Reels"
+          title="Reels"
+          className={`p-2 md:px-6 hover:bg-gray-100 rounded-lg group transition-colors ${isActive('/reels') ? 'border-b-4 border-[#1877F2] rounded-none' : ''}`}
+        >
           <Clapperboard className={isActive('/reels') ? "text-[#1877F2]" : "text-gray-500"} />
         </Link>
-        <Link to="/friends" className={`p-2 md:px-6 hover:bg-gray-100 rounded-lg group transition-colors ${isActive('/friends') ? 'border-b-4 border-[#1877F2] rounded-none' : ''}`}>
+        <Link
+          to="/friends"
+          aria-label="Friends"
+          title="Friends"
+          className={`p-2 md:px-6 hover:bg-gray-100 rounded-lg group transition-colors ${isActive('/friends') ? 'border-b-4 border-[#1877F2] rounded-none' : ''}`}
+        >
           <Users className={isActive('/friends') ? "text-[#1877F2]" : "text-gray-500"} />
         </Link>
-        <Link to="/messages" className={`p-2 md:px-6 hover:bg-gray-100 rounded-lg group relative transition-colors ${isActive('/messages') ? 'border-b-4 border-[#1877F2] rounded-none' : ''}`}>
+        <Link
+          to="/messages"
+          aria-label="Messages, 2 unread"
+          title="Messages"
+          className={`p-2 md:px-6 hover:bg-gray-100 rounded-lg group relative transition-colors ${isActive('/messages') ? 'border-b-4 border-[#1877F2] rounded-none' : ''}`}
+        >
           <MessageCircle className={isActive('/messages') ? "text-[#1877F2]" : "text-gray-500"} />
-          <span className="absolute top-1 right-3 bg-red-500 text-white text-[10px] rounded-full w-4 h-4 flex items-center justify-center font-bold">2</span>
+          <span className="absolute top-1 right-3 bg-red-500 text-white text-[10px] rounded-full w-4 h-4 flex items-center justify-center font-bold" aria-hidden="true">2</span>
         </Link>
       </div>
 
       <div className="flex items-center justify-end gap-3 flex-1">
         <div className="flex items-center border-[3px] border-[#a0c4ff] rounded-md overflow-hidden bg-white">
-          <button className="p-2 hover:bg-gray-100 text-gray-400 border-r border-[#a0c4ff]">
+          <button
+            className="p-2 hover:bg-gray-100 text-gray-400 border-r border-[#a0c4ff]"
+            aria-label="Notifications"
+            title="Notifications"
+          >
             <Bell size={22} fill="currentColor" className="opacity-20" />
           </button>
           <button 
             onClick={() => setShowDropdown(!showDropdown)}
             className="p-2 hover:bg-gray-100 text-gray-400"
+            aria-label="Account Menu"
+            title="Account Menu"
+            aria-expanded={showDropdown}
+            aria-haspopup="true"
           >
             <Menu size={22} />
           </button>
