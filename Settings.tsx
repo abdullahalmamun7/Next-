@@ -1,7 +1,7 @@
 
 import React, { useState } from 'react';
 import { User, Lock, Bell, Shield, Globe, HelpCircle } from 'lucide-react';
-import { useAuth } from '../App';
+import { useAuth } from './App';
 
 const Settings: React.FC = () => {
   const { currentUser } = useAuth();
