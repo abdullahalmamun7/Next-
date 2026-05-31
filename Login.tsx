@@ -1,8 +1,8 @@
 
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { useAuth } from '../App';
-import { supabase } from '../lib/supabase';
+import { useAuth } from './App';
+import { supabase } from './supabase';
 import { User, Lock, Key } from 'lucide-react';
 
 const Login: React.FC = () => {
