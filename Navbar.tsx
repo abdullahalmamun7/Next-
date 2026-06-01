@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { Search, Home, Users, MessageCircle, Bell, User, LogOut, Menu, Clapperboard } from 'lucide-react';
-import { useAuth } from '../App';
+import { useAuth } from './App';
 
 const Navbar: React.FC = () => {
   const { currentUser, logout } = useAuth();
