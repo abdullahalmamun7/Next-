@@ -2,9 +2,9 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { User, Lock, Shield, UserCircle, Key } from 'lucide-react';
-import { useAuth } from '../App';
-import { generateBio } from '../services/geminiService';
-import { supabase } from '../lib/supabase';
+import { useAuth } from './App';
+import { generateBio } from './geminiService';
+import { supabase } from './supabase';
 
 const Register: React.FC = () => {
   const [formData, setFormData] = useState({
