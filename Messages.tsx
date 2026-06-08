@@ -1,8 +1,8 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { Search, Trash2, Send, Smile, Paperclip, MessageSquare, ArrowLeft } from 'lucide-react';
-import { useAuth } from '../App';
-import { supabase } from '../lib/supabase';
+import { useAuth } from './App';
+import { supabase } from './supabase';
 
 const Messages: React.FC = () => {
   const { currentUser } = useAuth();
@@ -113,7 +113,18 @@ const Messages: React.FC = () => {
               {messages.map(msg => (
                 <div key={msg.id} className={`flex ${msg.sender_id === currentUser?.id ? 'justify-end' : 'justify-start'} group relative animate-in fade-in slide-in-from-bottom-2 duration-300`}>
                   {msg.sender_id === currentUser?.id && (
-                    <button onClick={() => deleteMessage(msg.id)} className="opacity-0 group-hover:opacity-100 mr-2 self-center text-red-300 hover:text-red-500 transition-all"><Trash2 size={16} /></button>
+                    <button
+                      onClick={() => {
+                        if (window.confirm('Are you sure you want to delete this message?')) {
+                          deleteMessage(msg.id);
+                        }
+                      }}
+                      aria-label="Delete message"
+                      title="Delete message"
+                      className="opacity-0 group-hover:opacity-100 focus:opacity-100 focus-visible:opacity-100 mr-2 self-center text-red-300 hover:text-red-500 transition-all focus-visible:ring-2 focus-visible:ring-red-300 rounded-full outline-none"
+                    >
+                      <Trash2 size={16} />
+                    </button>
                   )}
                   <div className={`p-3.5 rounded-2xl max-w-[75%] shadow-sm text-[15px] font-medium leading-relaxed ${msg.sender_id === currentUser?.id ? 'bg-[#1877F2] text-white rounded-tr-none' : 'bg-white border border-gray-100 text-gray-800 rounded-tl-none'}`}>
                     {msg.content}
