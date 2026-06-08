@@ -1,8 +1,8 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { Image, Video, ThumbsUp, MessageSquare, Share2, Send, Plus, Trash2, X, Eye, CheckCircle, Clapperboard } from 'lucide-react';
-import { useAuth } from '../App';
-import { supabase } from '../lib/supabase';
+import { useAuth } from './App';
+import { supabase } from './supabase';
 import { Link } from 'react-router-dom';
 
 const Feed: React.FC = () => {
@@ -206,7 +206,20 @@ const PostCard: React.FC<{ post: any, onUpdate: () => void, onDelete: () => void
           <img src={post.profiles.avatar_url} className="w-10 h-10 rounded-full border shadow-sm object-cover" />
           <div><p className="font-bold text-[15px] text-gray-900 leading-tight">{post.profiles.display_name}</p><p className="text-[12px] text-gray-500 font-medium">{new Date(post.created_at).toLocaleString()}</p></div>
         </div>
-        {post.user_id === currentUser?.id && <button onClick={onDelete} className="p-2 text-red-400 hover:bg-red-50 rounded-full transition-colors"><Trash2 size={18} /></button>}
+        {post.user_id === currentUser?.id && (
+          <button
+            onClick={() => {
+              if (window.confirm('Are you sure you want to delete this post?')) {
+                onDelete();
+              }
+            }}
+            aria-label="Delete post"
+            title="Delete post"
+            className="p-2 text-red-400 hover:bg-red-50 rounded-full transition-colors focus-visible:ring-2 focus-visible:ring-red-400 outline-none"
+          >
+            <Trash2 size={18} />
+          </button>
+        )}
       </div>
       <p className="px-4 pb-3 text-[15px] text-gray-800 leading-relaxed font-medium">{post.content}</p>
       {post.media_url && (
