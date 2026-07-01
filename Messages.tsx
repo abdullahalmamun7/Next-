@@ -1,8 +1,8 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { Search, Trash2, Send, Smile, Paperclip, MessageSquare, ArrowLeft } from 'lucide-react';
-import { useAuth } from '../App';
-import { supabase } from '../lib/supabase';
+import { useAuth } from './App';
+import { supabase } from './supabase';
 
 const Messages: React.FC = () => {
   const { currentUser } = useAuth();
@@ -56,6 +56,7 @@ const Messages: React.FC = () => {
   };
 
   const deleteMessage = async (id: string) => {
+    if (!window.confirm('Are you sure you want to delete this message?')) return;
     // Instant deletion UI update (Optimistic)
     setMessages(prev => prev.filter(m => m.id !== id));
     await supabase.from('messages').delete().eq('id', id);
@@ -68,8 +69,9 @@ const Messages: React.FC = () => {
         <div className="p-4 border-b bg-white">
           <h1 className="text-2xl font-black mb-4 text-gray-900">Chats</h1>
           <div className="bg-[#f0f2f5] rounded-full flex items-center px-4 py-2 border border-transparent focus-within:border-blue-300 transition-all">
+            <label htmlFor="contact-search" className="sr-only">Search Messenger</label>
             <Search size={18} className="text-gray-400" />
-            <input placeholder="Search Messenger" className="bg-transparent border-none outline-none ml-2 text-sm w-full font-bold text-gray-700" />
+            <input id="contact-search" placeholder="Search Messenger" className="bg-transparent border-none outline-none ml-2 text-sm w-full font-bold text-gray-700" />
           </div>
         </div>
         <div className="flex-1 overflow-y-auto p-2 space-y-1">
@@ -94,7 +96,14 @@ const Messages: React.FC = () => {
           <>
             <div className="p-4 border-b border-gray-100 flex items-center justify-between shadow-sm bg-white/80 backdrop-blur-md sticky top-0 z-10">
               <div className="flex items-center gap-3">
-                <button onClick={() => setSelectedChat(null)} className="md:hidden p-2 rounded-full hover:bg-gray-100"><ArrowLeft size={20} className="text-gray-600" /></button>
+                <button
+                  onClick={() => setSelectedChat(null)}
+                  className="md:hidden p-2 rounded-full hover:bg-gray-100 focus-visible:ring-2 focus-visible:ring-[#1877F2] outline-none"
+                  aria-label="Back to chats"
+                  title="Back to chats"
+                >
+                  <ArrowLeft size={20} className="text-gray-600" />
+                </button>
                 <img src={selectedChat.avatar_url} className="w-10 h-10 rounded-full object-cover shadow-sm border border-gray-100" />
                 <div>
                   <p className="font-bold leading-none text-gray-900">{selectedChat.display_name}</p>
@@ -113,7 +122,14 @@ const Messages: React.FC = () => {
               {messages.map(msg => (
                 <div key={msg.id} className={`flex ${msg.sender_id === currentUser?.id ? 'justify-end' : 'justify-start'} group relative animate-in fade-in slide-in-from-bottom-2 duration-300`}>
                   {msg.sender_id === currentUser?.id && (
-                    <button onClick={() => deleteMessage(msg.id)} className="opacity-0 group-hover:opacity-100 mr-2 self-center text-red-300 hover:text-red-500 transition-all"><Trash2 size={16} /></button>
+                    <button
+                      onClick={() => deleteMessage(msg.id)}
+                      className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-red-200 rounded-full mr-2 self-center text-red-300 hover:text-red-500 transition-all outline-none"
+                      aria-label="Delete message"
+                      title="Delete message"
+                    >
+                      <Trash2 size={16} />
+                    </button>
                   )}
                   <div className={`p-3.5 rounded-2xl max-w-[75%] shadow-sm text-[15px] font-medium leading-relaxed ${msg.sender_id === currentUser?.id ? 'bg-[#1877F2] text-white rounded-tr-none' : 'bg-white border border-gray-100 text-gray-800 rounded-tl-none'}`}>
                     {msg.content}
@@ -127,17 +143,40 @@ const Messages: React.FC = () => {
             </div>
             
             <form onSubmit={handleSendMessage} className="p-5 bg-white border-t border-gray-100 flex items-center gap-3">
-              <button type="button" className="p-2.5 text-[#1877F2] hover:bg-blue-50 rounded-full transition-all"><Paperclip size={22} /></button>
+              <button
+                type="button"
+                className="p-2.5 text-[#1877F2] hover:bg-blue-50 rounded-full transition-all focus-visible:ring-2 focus-visible:ring-[#1877F2] outline-none"
+                aria-label="Attach file"
+                title="Attach file"
+              >
+                <Paperclip size={22} />
+              </button>
               <div className="flex-1 bg-[#f0f2f5] rounded-2xl flex items-center px-4 py-2.5 border border-transparent focus-within:border-blue-300 transition-all">
                  <input 
                   value={messageText} 
                   onChange={e => setMessageText(e.target.value)} 
                   placeholder="Type a message..." 
                   className="bg-transparent border-none outline-none text-[15px] w-full font-bold text-gray-800 placeholder-gray-500" 
+                  aria-label="Message content"
                 />
-                <button type="button" className="text-[#1877F2]"><Smile size={22} /></button>
+                <button
+                  type="button"
+                  className="text-[#1877F2] focus-visible:ring-2 focus-visible:ring-[#1877F2] rounded-full outline-none"
+                  aria-label="Choose emoji"
+                  title="Choose emoji"
+                >
+                  <Smile size={22} />
+                </button>
               </div>
-              <button type="submit" disabled={!messageText.trim()} className="bg-[#1877F2] text-white p-2.5 rounded-full shadow-md hover:brightness-110 disabled:opacity-30 transition-all"><Send size={24} /></button>
+              <button
+                type="submit"
+                disabled={!messageText.trim()}
+                className="bg-[#1877F2] text-white p-2.5 rounded-full shadow-md hover:brightness-110 disabled:opacity-30 transition-all focus-visible:ring-2 focus-visible:ring-[#1877F2] focus-visible:ring-offset-2 outline-none"
+                aria-label="Send message"
+                title="Send message"
+              >
+                <Send size={24} />
+              </button>
             </form>
           </>
         ) : (
