@@ -173,7 +173,17 @@ const Feed: React.FC = () => {
       {loading ? (
         <div className="flex flex-col items-center justify-center p-20 gap-4"><div className="w-8 h-8 border-4 border-[#1877F2] border-t-transparent rounded-full animate-spin"></div><p className="font-bold text-gray-500">Fast Loading...</p></div>
       ) : posts.map(post => (
-        <PostCard key={post.id} post={post} onUpdate={fetchEverything} onDelete={async () => { await supabase.from('posts').delete().eq('id', post.id); fetchEverything(); }} />
+        <PostCard
+          key={post.id}
+          post={post}
+          onUpdate={fetchEverything}
+          onDelete={async () => {
+            if (window.confirm('Are you sure you want to delete this post?')) {
+              await supabase.from('posts').delete().eq('id', post.id);
+              fetchEverything();
+            }
+          }}
+        />
       ))}
     </div>
   );
@@ -206,7 +216,16 @@ const PostCard: React.FC<{ post: any, onUpdate: () => void, onDelete: () => void
           <img src={post.profiles.avatar_url} className="w-10 h-10 rounded-full border shadow-sm object-cover" />
           <div><p className="font-bold text-[15px] text-gray-900 leading-tight">{post.profiles.display_name}</p><p className="text-[12px] text-gray-500 font-medium">{new Date(post.created_at).toLocaleString()}</p></div>
         </div>
-        {post.user_id === currentUser?.id && <button onClick={onDelete} className="p-2 text-red-400 hover:bg-red-50 rounded-full transition-colors"><Trash2 size={18} /></button>}
+        {post.user_id === currentUser?.id && (
+          <button
+            onClick={onDelete}
+            className="p-2 text-red-400 hover:bg-red-50 rounded-full transition-colors focus-visible:ring-2 focus-visible:ring-red-400 outline-none"
+            aria-label="Delete post"
+            title="Delete post"
+          >
+            <Trash2 size={18} />
+          </button>
+        )}
       </div>
       <p className="px-4 pb-3 text-[15px] text-gray-800 leading-relaxed font-medium">{post.content}</p>
       {post.media_url && (
